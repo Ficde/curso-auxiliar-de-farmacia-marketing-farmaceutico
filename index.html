@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espacio de Repaso - FICDE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ficde-azul-dark: #134252;
+            --ficde-azul-light: #2c5c6e;
+            --ficde-naranja: #e68161;
+            --ficde-naranja-hover: #ff9f85;
+            --tarjeta-bg: #f0f4f5;
+            --input-bg: #e2e8eb;
+            --texto-principal: #0f2d38;
+            --texto-secundario: #4a636e;
+            --verde-exito: #2e7d32;
+            --verde-bg: #c8e6c9;
+            --rojo-error: #c62828;
+            --naranja-bg: #ffe0b2;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--ficde-azul-dark) 0%, #0a252e 100%);
+            min-height: 100vh;
+            color: var(--texto-principal);
+            padding: 20px;
+            background-attachment: fixed;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            border-radius: 16px;
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo-img { height: 50px; width: auto; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3)); }
+
+        .module-tag {
+            background: var(--ficde-naranja);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .welcome-card {
+            background: var(--tarjeta-bg);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            border-bottom: 6px solid var(--ficde-naranja);
+            margin-bottom: 30px;
+        }
+
+        .welcome-title {
+            color: var(--ficde-azul-dark);
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .fede-avatar-large {
+            width: 140px; height: 140px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: var(--ficde-naranja);
+            padding: 5px;
+            box-shadow: 0 10px 25px rgba(230, 129, 97, 0.5);
+            cursor: pointer;
+            transition: transform 0.3s;
+            overflow: hidden;
+        }
+
+        .fede-avatar-large:hover { transform: scale(1.1); }
+
+        .fede-avatar-large img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid white;
+        }
+
+        .blocks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .block-card {
+            background: var(--tarjeta-bg);
+            padding: 30px;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            border: 2px solid transparent;
+        }
+
+        .block-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--ficde-naranja);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .block-icon {
+            font-size: 3rem; margin-bottom: 15px;
+            background: rgba(19, 66, 82, 0.1);
+            width: 70px; height: 70px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%; color: var(--ficde-azul-dark);
+        }
+
+        .block-title { color: var(--ficde-azul-dark); font-size: 1.3rem; font-weight: 700; margin-bottom: 10px; }
+
+        .block-desc { color: var(--texto-secundario); font-size: 0.9rem; line-height: 1.5; }
+
+        .activity-screen {
+            display: none;
+            grid-template-columns: 280px 1fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .activity-screen.active { display: grid; }
+
+        .tutor-sidebar {
+            background: var(--ficde-azul-light);
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            position: sticky; top: 20px;
+        }
+
+        .tutor-bubble {
+            background: rgba(255,255,255,0.95);
+            padding: 20px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            color: var(--ficde-azul-dark);
+            margin-top: 20px;
+            position: relative;
+            text-align: left;
+        }
+
+        .tutor-bubble::after {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            border-width: 0 10px 10px;
+            border-style: solid;
+            border-color: transparent transparent rgba(255,255,255,0.95);
+            transform: translateX(-50%);
+        }
+
+        .activity-content {
+            background: var(--tarjeta-bg);
+            padding: 40px;
+            border-radius: 16px;
+            min-height: 500px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .act-badge {
+            background: var(--ficde-naranja);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .act-title { font-size: 1.8rem; color: var(--ficde-azul-dark); margin: 15px 0; font-weight: 800; }
+
+        .act-instruction { font-size: 1.1rem; color: var(--texto-secundario); margin-bottom: 30px; }
+
+        .student-input {
+            width: 100%;
+            height: 150px;
+            padding: 20px;
+            background: var(--input-bg);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            color: var(--ficde-azul-dark);
+            transition: all 0.3s;
+        }
+
+        .student-input:focus { background: white; border-color: var(--ficde-naranja); outline: none; }
+
+        .fill-input {
+            border: none;
+            border-bottom: 2px solid var(--ficde-naranja);
+            background: transparent;
+            font-weight: 700;
+            color: var(--ficde-azul-dark);
+            text-align: center;
+            width: 150px;
+            font-size: 1.1rem;
+        }
+
+        .btn-action {
+            width: 100%;
+            padding: 18px;
+            margin-top: 30px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            background: linear-gradient(90deg, var(--ficde-naranja), #ff9f85);
+            color: white;
+            box-shadow: 0 6px 20px rgba(230, 129, 97, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .btn-action:hover { transform: translateY(-3px); }
+
+        .btn-back {
+            background: transparent;
+            color: var(--texto-secundario);
+            box-shadow: none;
+            border: 2px solid #ccc;
+            margin-top: 15px;
+        }
+
+        .btn-back:hover { background: #e0e0e0; color: var(--ficde-azul-dark); }
+
+        .traffic-row, .checklist-item {
+            background: white;
+            margin-bottom: 12px;
+            padding: 15px 20px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .traffic-row:hover, .checklist-item:hover { border-color: var(--ficde-naranja); transform: translateX(5px); }
+
+        .traffic-btn {
+            width: 35px; height: 35px;
+            border-radius: 50%; border: 2px solid #ddd;
+            cursor: pointer;
+            opacity: 0.3;
+        }
+
+        .traffic-btn.active { opacity: 1; transform: scale(1.2); border-color: var(--ficde-azul-dark); }
+
+        .bg-green { background: #4CAF50; }
+
+        .bg-yellow { background: #FFC107; }
+
+        .bg-red { background: #f44336; }
+
+        .check-box {
+            width: 24px; height: 24px;
+            border: 2px solid #ccc;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+
+        .checklist-item.selected { border-color: var(--ficde-naranja); background: #fff5f0; }
+
+        .checklist-item.selected .check-box { background: var(--ficde-naranja); border-color: var(--ficde-naranja); color: white; }
+
+        .feedback-area {
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 12px;
+            display: none;
+            animation: slideUp 0.4s;
+        }
+
+        .feedback-success { background: var(--verde-bg); color: #1b5e20; border-left: 6px solid var(--verde-exito); }
+
+        .feedback-retry { background: var(--naranja-bg); color: #bf360c; border-left: 6px solid #ef6c00; }
+
+        .feedback-fail { background: #cfd8dc; color: #37474f; border-left: 6px solid #455a64; }
+
+        #musicToggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--ficde-naranja);
+            color: white;
+            border: none;
+            cursor: pointer;
+            z-index: 100;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .activity-screen { grid-template-columns: 1fr; }
+            .tutor-sidebar { display: flex; align-items: center; gap: 20px; }
+            .fede-avatar-large { width: 80px; height: 80px; }
+            .tutor-bubble::after { display: none; }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- AUDIOS MP3 - Todos en la misma carpeta -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="chill-study-desk-focus-concentration-lofi-451180.mp3" type="audio/mpeg">
+    </audio>
+
+    <audio id="saludoInicial" preload="auto" src="saludoinicial.mp3"></audio>
+    <audio id="mensaje1Ejercicios" preload="auto" src="mensaje1ejercicios.mp3"></audio>
+    <audio id="mensaje2Ejercicios" preload="auto" src="mensaje2ejercicios.mp3"></audio>
+    <audio id="mensaje3Ejercicios" preload="auto" src="mensaje3ejercicios.mp3"></audio>
+    <audio id="mensaje4Ejercicios" preload="auto" src="mensaje4ejercicios.mp3"></audio>
+    <audio id="respuestaCorrecta" preload="auto" src="respuestacorrecta.mp3"></audio>
+    <audio id="primerError" preload="auto" src="primererror.mp3"></audio>
+    <audio id="segundoError" preload="auto" src="segundoerror.mp3"></audio>
+    <audio id="loLograste" preload="auto" src="lolograste.mp3"></audio>
+
+    <audio id="hoverSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.m4a"></audio>
+    <audio id="clickSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.m4a"></audio>
+    <audio id="successSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/1435/1435-preview.m4a"></audio>
+
+    <button id="musicToggle" onclick="toggleMusic()">🔇</button>
+
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <img src="logo.png" alt="FICDE" class="logo-img" onerror="this.style.display='none'; document.getElementById('altLogo').style.display='block'">
+                <h2 id="altLogo" style="display:none; color:white; font-weight:800;">FICDE</h2>
+            </div>
+            <div class="module-tag">Módulo Marketing farmacéutico</div>
+        </header>
+
+        <div id="selectionScreen">
+            <div class="welcome-card">
+                <div class="fede-avatar-large" onclick="playAudio('saludoInicial')">
+                    <img src="personaje.gif" alt="Fede">
+                </div>
+                <h1 class="welcome-title">Espacio de Repaso Interactivo</h1>
+                <p style="color: var(--texto-secundario); font-size: 1.1rem;">Donde el conocimiento se convierte en acción</p>
+            </div>
+
+            <div class="blocks-grid">
+                <div class="block-card" onclick="startModule('sintesis')">
+                    <div class="block-icon">🧠</div>
+                    <div class="block-title">Síntesis</div>
+                    <div class="block-desc">Fundamentos del marketing farmacéutico: enfoque sanitario y ético, objetivo de la farmacia, rol del auxiliar, experiencia del cliente y confianza como base de la fidelización.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('analisis')">
+                    <div class="block-icon">🔍</div>
+                    <div class="block-title">Análisis Crítico</div>
+                    <div class="block-desc">Análisis de la responsabilidad sanitaria del marketing, diferencias con otros rubros, objetivos éticos, rol comunicador del auxiliar y construcción de confianza y fidelización a largo plazo.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('escenarios')">
+                    <div class="block-icon">🎬</div>
+                    <div class="block-title">Escenarios</div>
+                    <div class="block-desc">Situaciones reales de mostrador: clientes apurados o con consultas incompletas, decisiones entre vender y aconsejar, asesoramiento responsable y trato que impacta en la experiencia del cliente</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('practica')">
+                    <div class="block-icon">⚡</div>
+                    <div class="block-title">Práctica</div>
+                    <div class="block-desc">Aplicación práctica del marketing farmacéutico responsable: atención profesional, comunicación clara, respeto de normas, mejora de la experiencia, fidelización y rol activo del auxiliar en el día a día.</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="activityScreen" class="activity-screen">
+            <div class="tutor-sidebar">
+                <div class="fede-avatar-large" style="width: 100px; height: 100px; border-color: var(--ficde-naranja);" onclick="replayTutorMessage()">
+                    <img src="personaje.gif" alt="Fede">
+                </div>
+                <div style="flex:1;">
+                    <h3 style="color:var(--ficde-naranja); margin-bottom:5px;">Tutor Fede</h3>
+                    <div class="tutor-bubble" id="tutorMessage"></div>
+                </div>
+            </div>
+
+            <div class="activity-content" id="activityContainer"></div>
+        </div>
+    </div>
+
+    <script>
+        // ===== GESTIÓN DE AUDIO MP3 =====
+        const audioFiles = {
+            saludoInicial: document.getElementById('saludoInicial'),
+            mensaje1: document.getElementById('mensaje1Ejercicios'),
+            mensaje2: document.getElementById('mensaje2Ejercicios'),
+            mensaje3: document.getElementById('mensaje3Ejercicios'),
+            mensaje4: document.getElementById('mensaje4Ejercicios'),
+            correcto: document.getElementById('respuestaCorrecta'),
+            error1: document.getElementById('primerError'),
+            error2: document.getElementById('segundoError'),
+            lolograste: document.getElementById('loLograste')
+        };
+
+        function playAudio(audioKey) {
+            if (audioFiles[audioKey]) {
+                audioFiles[audioKey].currentTime = 0;
+                audioFiles[audioKey].play().catch(err => console.log('Error al reproducir audio:', err));
+            }
+        }
+
+        const bgMusic = document.getElementById('bgMusic');
+        const clickSoundEl = document.getElementById('clickSound');
+        const successSoundEl = document.getElementById('successSound');
+        const hoverSoundEl = document.getElementById('hoverSound');
+
+        let musicOn = false;
+        let audioUnlocked = false;
+
+        function unlockAudio() {
+            if (audioUnlocked) return;
+            [clickSoundEl, successSoundEl, hoverSoundEl].forEach(a => {
+                a.volume = 0;
+                const p = a.play();
+                if (p) p.then(() => { a.pause(); a.currentTime = 0; a.volume = 1; }).catch(()=>{});
+            });
+            audioUnlocked = true;
+        }
+
+        document.addEventListener('pointerdown', unlockAudio, { once: true });
+        document.addEventListener('keydown', unlockAudio, { once: true });
+
+        function toggleMusic() {
+            unlockAudio();
+            if (!musicOn) {
+                bgMusic.volume = 0.1;
+                bgMusic.play().catch(() => {});
+                document.getElementById('musicToggle').innerText = '🎵';
+            } else {
+                bgMusic.pause();
+                document.getElementById('musicToggle').innerText = '🔇';
+            }
+            musicOn = !musicOn;
+        }
+
+        function playSound(type) {
+            if (!audioUnlocked) return;
+            try {
+                if (type === 'click') { clickSoundEl.currentTime=0; clickSoundEl.volume=0.8; clickSoundEl.play().catch(()=>{}); }
+                if (type === 'success') { successSoundEl.currentTime=0; successSoundEl.volume=0.8; successSoundEl.play().catch(()=>{}); }
+                if (type === 'hover') { hoverSoundEl.currentTime=0; hoverSoundEl.volume=0.2; hoverSoundEl.play().catch(()=>{}); }
+            } catch (e) {}
+        }
+
+        function wireUiSounds() {
+            document.querySelectorAll('.block-card, .btn-action, .checklist-item, .traffic-row, .fede-avatar-large').forEach(el => {
+                if (el.dataset.sound === '1') return;
+                el.dataset.sound = '1';
+                el.addEventListener('mouseenter', () => playSound('hover'));
+                el.addEventListener('click', () => playSound('click'));
+            });
+        }
+
+        window.addEventListener('load', wireUiSounds);
+
+        // ===== NORMALIZACIÓN DE TEXTO =====
+        function normalizar(txt) {
+            return txt
+                .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+                .toLowerCase();
+        }
+
+       // ===== ACTIVIDADES: Marketing farmacéutico ===
+
+const modules = {
+
+  // ===================== SÍNTESIS =====================
+
+  sintesis: [
+    {
+      type: 'text',
+      badge: 'Concepto',
+      title: 'Enfoque sanitario y ético',
+      instruction: 'Explicá qué se entiende por marketing farmacéutico y cuál es su enfoque principal en la farmacia.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('marketing farmaceutico') || v.includes('marketing farmacéutico')) &&
+          (v.includes('conjunto de estrategias') || v.includes('acciones orientadas') || v.includes('herramienta sanitaria')) &&
+          (v.includes('informar') || v.includes('acompanar al paciente') || v.includes('acompañar al paciente')) &&
+          (v.includes('etica') || v.includes('ética')) &&
+          (v.includes('proteger la salud') || v.includes('salud del paciente') || v.includes('objetivo sanitario'))
+        );
+      },
+      tutor: 'Pensá en el marketing como una herramienta sanitaria, no solo comercial.',
+      explanation: 'El marketing farmacéutico es un conjunto de estrategias orientadas a informar y acompañar al paciente, siempre desde la ética y con el objetivo prioritario de proteger la salud.' // [file:30]
+    },
+    {
+      type: 'text',
+      badge: 'Objetivo',
+      title: 'Objetivo del marketing en farmacia',
+      instruction: '¿Cuál es el objetivo central del marketing dentro de la farmacia comunitaria?',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('ser elegida') || v.includes('que la farmacia sea elegida')) &&
+          (v.includes('recomendada') || v.includes('recomendacion') || v.includes('recomendación')) &&
+          (v.includes('construyendo confianza') || v.includes('generar confianza')) &&
+          (v.includes('atencion profesional') || v.includes('trato responsable') || v.includes('atención profesional'))
+        );
+      },
+      tutor: 'Pensá en por qué un cliente vuelve a la misma farmacia.',
+      explanation: 'El objetivo del marketing en la farmacia es lograr que sea elegida y recomendada, construyendo confianza a través de una atención profesional y un trato responsable.' // [file:30]
+    },
+    {
+      type: 'checklist',
+      badge: 'Ética',
+      title: 'Principios del marketing farmacéutico',
+      instruction: 'Marcá los principios que deben guiar el marketing farmacéutico.',
+      items: [
+        { text: 'Ganancia económica sin límites', correct: false },
+        { text: 'Información clara y veraz', correct: true },
+        { text: 'Promoción del uso responsable', correct: true },
+        { text: 'Exageración de beneficios', correct: false }
+      ],
+      tutor: 'Identificá qué acciones protegen al paciente.',
+      explanation: 'El marketing farmacéutico debe basarse en información clara y promover el uso responsable, priorizando siempre la ética y la seguridad del paciente.' // [file:30]
+    },
+    {
+      type: 'text',
+      badge: 'Auxiliar',
+      title: 'Rol del auxiliar en el marketing diario',
+      instruction: 'Explicá por qué el auxiliar cumple un rol clave en el marketing diario de la farmacia.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('auxiliar') || v.includes('tecnico') || v.includes('técnico')) &&
+          (v.includes('construye la experiencia') || v.includes('impacta en la experiencia') || v.includes('vive la experiencia')) &&
+          (v.includes('trato profesional') || v.includes('trato responsable') || v.includes('buen trato')) &&
+          (v.includes('comunicacion adecuada') || v.includes('comunicación adecuada') || v.includes('comunicar correctamente'))
+        );
+      },
+      tutor: 'Pensá en el contacto directo con el cliente.',
+      explanation: 'El auxiliar es clave porque construye la experiencia del cliente en cada atención, generando confianza a través del trato profesional y la comunicación adecuada.' // [file:30]
+    },
+    {
+      type: 'blanks',
+      badge: 'Finalidad sanitaria',
+      title: 'Marketing ético con fin sanitario',
+      instruction:
+        'Completá la frase.<br><br>' +
+        'El marketing farmacéutico busca mejorar la __________ del paciente y fomentar el uso __________ de los productos.',
+      blanks: ['salud', 'responsable'],
+      tutor: 'Pensá en el beneficio final para el paciente.',
+      explanation: 'El marketing farmacéutico apunta a mejorar la salud del paciente y promover un uso responsable, manteniendo un enfoque ético.' // [file:30]
+    },
+    {
+      type: 'text',
+      badge: 'Atención profesional',
+      title: 'Atención como diferencial competitivo',
+      instruction: '¿Por qué la atención profesional es la mejor forma de publicidad para la farmacia?',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('atencion profesional') || v.includes('atención profesional')) &&
+          (v.includes('genera fidelizacion') || v.includes('genera fidelización') || v.includes('fideliza')) &&
+          (v.includes('cliente valora el consejo') || v.includes('cliente valora el profesionalismo')) &&
+          (v.includes('principal forma de recomendacion') || v.includes('boca a boca') || v.includes('recomendacion directa'))
+        );
+      },
+      tutor: 'Pensá en lo que hace que un cliente regrese.',
+      explanation: 'La atención profesional genera fidelización porque el cliente valora el profesionalismo y el consejo recibido, convirtiéndose en la principal forma de recomendación.' // [file:30]
+    },
+    {
+      type: 'checklist',
+      badge: 'Comunicación',
+      title: 'Buenas prácticas en mostrador',
+      instruction: 'Marcá acciones que favorecen una comunicación efectiva con el cliente.',
+      items: [
+        { text: 'Uso de tecnicismos complejos', correct: false },
+        { text: 'Lenguaje claro y sencillo', correct: true },
+        { text: 'Tono respetuoso', correct: true },
+        { text: 'Indiferencia ante la consulta', correct: false }
+      ],
+      tutor: 'Pensá en qué facilita la comprensión del paciente.',
+      explanation: 'Una comunicación efectiva se basa en un lenguaje claro y un tono respetuoso, fortaleciendo la comprensión y la confianza del cliente.' // [file:30]
+    },
+    {
+      type: 'text',
+      badge: 'Confianza',
+      title: 'Confianza como base de la fidelidad',
+      instruction: 'Explicá por qué la confianza es fundamental en la relación entre la farmacia y el cliente.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          v.includes('confianza') &&
+          (v.includes('sostiene la relacion') || v.includes('sostiene la relación') || v.includes('base del vinculo') || v.includes('base del vínculo')) &&
+          (v.includes('favorece la fidelidad') || v.includes('genera fidelidad')) &&
+          (v.includes('coherencia') || v.includes('atencion responsable') || v.includes('atención responsable'))
+        );
+      },
+      tutor: 'Pensá en el vínculo a largo plazo.',
+      explanation: 'La confianza sostiene la relación con el cliente y favorece la fidelidad, ya que se construye a partir de la coherencia y la atención responsable.' // [file:30]
+    },
+    {
+      type: 'traffic',
+      badge: 'Principios',
+      title: 'Afirmaciones clave sobre marketing farmacéutico',
+      instruction: 'Indicá si las afirmaciones son correctas o incorrectas.',
+      items: [
+        { text: 'El marketing farmacéutico puede priorizar la venta por sobre la salud del paciente.', color: 'red' },
+        { text: 'El marketing en farmacia debe respetar normas éticas y sanitarias.', color: 'green' },
+        { text: 'La comunicación del auxiliar influye en la experiencia del cliente.', color: 'green' },
+        { text: 'Cualquier producto puede promocionarse libremente en la farmacia.', color: 'red' }
+      ],
+      tutor: 'Evaluá siempre el impacto sanitario de cada acción.',
+      explanation: 'El marketing farmacéutico se rige por normas éticas, prioriza la salud y reconoce la influencia del auxiliar en la experiencia del cliente.' // [file:30]
+    },
+    {
+      type: 'text',
+      badge: 'Síntesis',
+      title: 'Síntesis del marketing farmacéutico',
+      instruction: 'Responde de forma sintética: ¿para qué se integran ética, comunicación y rol del auxiliar en el marketing farmacéutico?',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          v.includes('atencion responsable') || v.includes('atención responsable') &&
+          (v.includes('centrada en el paciente') || v.includes('centrada en la salud del paciente') || v.includes('brindar atencion centrada en el paciente'))
+        );
+      },
+      tutor: 'Uní responsabilidad profesional y atención al paciente.',
+      explanation: 'El marketing farmacéutico integra ética, comunicación clara y el rol activo del auxiliar para brindar una atención responsable centrada en el paciente.' // [file:30]
+    }
+  ],
+
+  // ===================== ANÁLISIS CRÍTICO =====================
+
+  analisis: [
+    {
+      type: 'text',
+      badge: 'Responsabilidad',
+      title: 'Decisiones con impacto sanitario',
+      instruction: 'Analizá por qué las acciones de marketing en la farmacia implican una responsabilidad sanitaria.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('decisiones de marketing') || v.includes('acciones de marketing')) &&
+          (v.includes('influyen directamente en la salud') || v.includes('afectan la salud del paciente')) &&
+          (v.includes('bienestar') || v.includes('seguridad')) &&
+          (v.includes('responsabilidad sanitaria') || v.includes('responsabilidad profesional'))
+        );
+      },
+      tutor: 'Pensá en cómo una acción comercial puede afectar al paciente.',
+      explanation: 'Las decisiones de marketing implican responsabilidad porque influyen directamente en la salud del paciente y deben tomarse considerando su bienestar y seguridad.' // [file:30]
+    },
+    {
+      type: 'text',
+      badge: 'Comparación',
+      title: 'Marketing general vs farmacéutico',
+      instruction: 'Explicá por qué el marketing farmacéutico no puede aplicarse igual que el marketing de otros rubros.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('marketing farmaceutico') || v.includes('marketing farmacéutico')) &&
+          (v.includes('altamente regulado') || v.includes('mayor regulacion') || v.includes('mayor regulación')) &&
+          (v.includes('productos afectan la salud') || v.includes('impacto sanitario')) &&
+          (v.includes('otros rubros') || v.includes('otros sectores')) &&
+          (v.includes('regulacion menor') || v.includes('regulación menor') || v.includes('menos regulados'))
+        );
+      },
+      tutor: 'Compará el tipo de productos que se ofrecen.',
+      explanation: 'El marketing farmacéutico está altamente regulado porque los productos afectan la salud, a diferencia de otros rubros donde la regulación es menor.' // [file:30]
+    },
+    {
+      type: 'checklist',
+      badge: 'Objetivos éticos',
+      title: 'Objetivos del marketing farmacéutico ético',
+      instruction: 'Marcá los objetivos que corresponden al marketing farmacéutico ético.',
+      items: [
+        { text: 'Mejorar la salud del paciente', correct: true },
+        { text: 'Promover el uso responsable', correct: true },
+        { text: 'Incrementar ventas sin límites', correct: false },
+        { text: 'Generar confianza', correct: true }
+      ],
+      tutor: 'Identificá los objetivos que benefician al paciente.',
+      explanation: 'El marketing farmacéutico ético prioriza la salud, fomenta el uso responsable y busca generar confianza en el paciente.' // [file:30]
+    },
+    {
+      type: 'text',
+      badge: 'Experiencia',
+      title: 'Factores que hacen volver al cliente',
+      instruction: '¿Qué factores influyen para que un cliente elija volver a una farmacia?',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          v.includes('experiencia positiva') &&
+          (v.includes('buen trato') || v.includes('trato respetuoso') || v.includes('trato cercano')) &&
+          (v.includes('confianza') || v.includes('relacion de confianza') || v.includes('relación de confianza')) &&
+          (!v.includes('solo el precio'))
+        );
+      },
+      tutor: 'Pensá más allá del precio.',
+      explanation: 'La experiencia positiva, el buen trato y la confianza influyen más que el precio en la decisión del cliente de volver a una farmacia.' // [file:30]
+    },
+    {
+      type: 'blanks',
+      badge: 'Prioridades',
+      title: 'Ética profesional y prioridades',
+      instruction:
+        'Completá la frase.<br><br>' +
+        'En la farmacia, la __________ del paciente debe estar por encima de la __________ económica.',
+      blanks: ['salud', 'ganancia'],
+      tutor: 'Identificá qué se prioriza en el ámbito sanitario.',
+      explanation: 'En la farmacia, la salud del paciente se prioriza por sobre la ganancia económica, manteniendo un enfoque ético.' // [file:30]
+    },
+    {
+      type: 'text',
+      badge: 'Rol profesional',
+      title: 'Auxiliar como comunicador',
+      instruction: 'Analizá por qué el auxiliar es un actor central en la comunicación con el cliente.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('auxiliar es central') || v.includes('auxiliar ocupa un rol clave')) &&
+          (v.includes('primer vinculo') || v.includes('primer vínculo') || v.includes('primer contacto')) &&
+          (v.includes('construye la relacion') || v.includes('construye la relación') || v.includes('relacion con el cliente')) &&
+          (v.includes('comunicacion diaria') || v.includes('contacto diario'))
+        );
+      },
+      tutor: 'Pensá en quién interactúa directamente con el cliente.',
+      explanation: 'El auxiliar es central porque establece el primer vínculo de comunicación y construye la relación con el cliente desde el contacto diario.' // [file:30]
+    },
+    {
+      type: 'checklist',
+      badge: 'Comunicación responsable',
+      title: 'Conductas de comunicación responsable',
+      instruction: 'Marcá conductas que reflejan una comunicación responsable en farmacia.',
+      items: [
+        { text: 'Escuchar activamente', correct: true },
+        { text: 'Usar lenguaje técnico complejo', correct: false },
+        { text: 'Brindar información clara', correct: true },
+        { text: 'Mostrar empatía', correct: true }
+      ],
+      tutor: 'Pensá en cómo se construye una buena relación con el paciente.',
+      explanation: 'La comunicación responsable se basa en la escucha activa, la empatía y la información clara hacia el paciente.' // [file:30]
+    },
+    {
+      type: 'text',
+      badge: 'Fidelización',
+      title: 'Fidelización a largo plazo',
+      instruction: '¿Por qué la fidelización se construye a largo plazo en la farmacia?',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          v.includes('fidelizacion se construye') &&
+          (v.includes('continuidad') || v.includes('constancia') || v.includes('repeticion de buenas practicas')) &&
+          (v.includes('confianza') || v.includes('vinculo') || v.includes('vínculo')) &&
+          (v.includes('interacciones coherentes') || v.includes('interacciones responsables a lo largo del tiempo'))
+        );
+      },
+      tutor: 'Pensá en relaciones sostenidas en el tiempo.',
+      explanation: 'La fidelización se construye con continuidad y confianza, mediante interacciones coherentes y responsables a lo largo del tiempo.' // [file:30]
+    },
+    {
+      type: 'traffic',
+      badge: 'Prácticas',
+      title: 'Prácticas de marketing: evaluación crítica',
+      instruction: 'Indicá si las afirmaciones son correctas o incorrectas.',
+      items: [
+        { text: 'El precio es el único factor que determina la elección del cliente.', color: 'red' },
+        { text: 'La ética regula las acciones de marketing farmacéutico.', color: 'green' },
+        { text: 'El auxiliar influye en la experiencia del cliente.', color: 'green' },
+        { text: 'El marketing farmacéutico no requiere regulación.', color: 'red' }
+      ],
+      tutor: 'Analizá siempre el impacto de cada acción.',
+      explanation: 'El marketing farmacéutico se encuentra regulado, se rige por la ética y reconoce la influencia del auxiliar en la experiencia del cliente.' // [file:30]
+    },
+    {
+      type: 'text',
+      badge: 'Síntesis crítica',
+      title: 'Mirada profesional integral',
+      instruction: 'Integrá los conceptos analizados sobre ética, rol del auxiliar y experiencia del cliente.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          v.includes('etica') &&
+          v.includes('rol del auxiliar') &&
+          v.includes('experiencia del cliente') &&
+          (v.includes('aseguran una atencion profesional centrada en la salud') || v.includes('atención profesional centrada en la salud'))
+        );
+      },
+      tutor: 'Uní responsabilidad profesional y atención al paciente.',
+      explanation: 'La ética guía el rol del auxiliar y la experiencia del cliente, asegurando una atención profesional centrada en la salud.' // [file:30]
+    }
+  ],
+
+  // ===================== ESCENARIOS =====================
+
+  escenarios: [
+    {
+      type: 'text',
+      badge: 'Primer contacto',
+      title: 'Cliente apurado y medicamento de venta libre',
+      instruction: 'Un cliente ingresa apurado y solicita un medicamento de venta libre sin brindar demasiada información. ¿Cómo debería actuar el auxiliar?',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('orientar') || v.includes('guiar')) &&
+          (v.includes('preguntas claras') || v.includes('preguntas breves')) &&
+          (v.includes('informacion relevante') || v.includes('información relevante')) &&
+          (v.includes('atencion segura') || v.includes('atención segura') || v.includes('adecuada')) &&
+          (!v.includes('entregar sin preguntar'))
+        );
+      },
+      tutor: 'Pensá en cómo iniciar la interacción de forma profesional.',
+      explanation: 'Ante la urgencia, el auxiliar debe mantener una atención profesional, hacer preguntas breves y claras, y obtener información relevante para brindar una atención segura.' // [file:30]
+    },
+    {
+      type: 'traffic',
+      badge: 'Conducta profesional 1',
+      title: 'Evaluación de acciones del auxiliar',
+      instruction: 'Indicá si las conductas del auxiliar son correctas o incorrectas.',
+      items: [
+        { text: 'Escuchar brevemente antes de entregar el producto.', color: 'green' },
+        { text: 'Entregar el producto sin realizar ninguna pregunta.', color: 'red' },
+        { text: 'Mantener un tono amable y claro.', color: 'green' },
+        { text: 'Ignorar la situación del cliente por la urgencia.', color: 'red' }
+      ],
+      tutor: 'Observá cómo cada acción impacta en la atención.',
+      explanation: 'La conducta profesional combina escucha, atención y comunicación clara para cuidar la experiencia del cliente.' // [file:30]
+    },
+    {
+      type: 'text',
+      badge: 'Venta vs asesoramiento 1',
+      title: 'Venta y asesoramiento: diferencia clave',
+      instruction: 'Analizá la diferencia entre vender y aconsejar en la situación planteada.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          v.includes('aconsejar') &&
+          v.includes('asumir responsabilidad sanitaria') &&
+          v.includes('vender solo responde a una transaccion') &&
+          v.includes('sin analisis')
+        );
+      },
+      tutor: 'Pensá en el beneficio real para el cliente.',
+      explanation: 'Aconsejar implica asumir responsabilidad sanitaria, mientras que vender solo responde a una transacción sin análisis.' // [file:30]
+    },
+    {
+      type: 'checklist',
+      badge: 'Asesoramiento 1',
+      title: 'Asesoramiento responsable en el escenario',
+      instruction: 'Marcá las acciones correctas del auxiliar en el escenario.',
+      items: [
+        { text: 'Escuchar la necesidad del cliente', correct: true },
+        { text: 'Derivar al farmacéutico si es necesario', correct: true },
+        { text: 'Ofrecer cualquier producto sin evaluar', correct: false },
+        { text: 'Brindar información clara', correct: true }
+      ],
+      tutor: 'Identificá acciones que protegen la salud.',
+      explanation: 'El asesoramiento responsable se basa en escuchar, informar y derivar cuando la situación lo requiere.' // [file:30]
+    },
+    {
+      type: 'text',
+      badge: 'Experiencia 1',
+      title: 'Impacto de la atención en la experiencia',
+      instruction: 'Explicá cómo influye la atención del auxiliar en la experiencia del cliente.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          v.includes('atencion del auxiliar') &&
+          v.includes('influye directamente en la experiencia') &&
+          v.includes('fortalece la confianza en la farmacia')
+        );
+      },
+      tutor: 'Pensá en lo que recuerda el cliente al retirarse.',
+      explanation: 'La atención del auxiliar influye directamente en la experiencia del cliente y fortalece la confianza en la farmacia.' // [file:30]
+    },
+    {
+      type: 'traffic',
+      badge: 'Ética 1',
+      title: 'Ética en la atención al cliente',
+      instruction: 'Indicá si las afirmaciones son correctas o incorrectas.',
+      items: [
+        { text: 'Priorizar la salud del cliente por sobre la venta.', color: 'green' },
+        { text: 'Ofrecer productos innecesarios para aumentar el ticket.', color: 'red' },
+        { text: 'Respetar normas sanitarias en la recomendación.', color: 'green' },
+        { text: 'Minimizar la consulta del cliente.', color: 'red' }
+      ],
+      tutor: 'Evaluá siempre la ética detrás de cada acción.',
+      explanation: 'La ética guía la atención del auxiliar y orienta cada decisión hacia la salud del cliente.' // [file:30]
+    },
+    {
+      type: 'text',
+      badge: 'Tono',
+      title: 'Tono y claridad en situaciones sensibles',
+      instruction: '¿Por qué el tono de comunicación es clave en situaciones sensibles?',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          v.includes('tono') &&
+          v.includes('claro y calmado') &&
+          (v.includes('transmite seguridad') || v.includes('da tranquilidad')) &&
+          v.includes('relacion de confianza')
+        );
+      },
+      tutor: 'Pensá en cómo se transmite tranquilidad.',
+      explanation: 'Un tono de comunicación claro y calmado transmite seguridad y favorece una relación de confianza.' // [file:30]
+    },
+    {
+      type: 'checklist',
+      badge: 'Buen trato',
+      title: 'Señales de buen trato en mostrador',
+      instruction: 'Marcá conductas que reflejan un buen trato en el mostrador.',
+      items: [
+        { text: 'Contacto visual', correct: true },
+        { text: 'Lenguaje comprensible', correct: true },
+        { text: 'Actitud indiferente', correct: false },
+        { text: 'Empatía', correct: true }
+      ],
+      tutor: 'Observá cómo se construye cercanía.',
+      explanation: 'El buen trato se construye con empatía, lenguaje claro y contacto visual.' // [file:30]
+    },
+    {
+      type: 'text',
+      badge: 'Fidelización 1',
+      title: 'Atención y fidelización',
+      instruction: 'Explicá cómo una atención adecuada favorece la fidelización del cliente.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          v.includes('fidelizacion surge') &&
+          (v.includes('vinculo se sostiene con continuidad') || v.includes('vínculo se sostiene con continuidad')) &&
+          v.includes('atencion responsable')
+        );
+      },
+      tutor: 'Pensá en el regreso del cliente.',
+      explanation: 'La fidelización surge cuando el vínculo se sostiene con continuidad y una atención responsable.' // [file:30]
+    },
+    {
+      type: 'traffic',
+      badge: 'Síntesis escenario 1',
+      title: 'Síntesis conductual del escenario',
+      instruction: 'Indicá si las afirmaciones son correctas o incorrectas.',
+      items: [
+        { text: 'El auxiliar es responsable de la experiencia del cliente.', color: 'green' },
+        { text: 'La urgencia del cliente justifica una mala atención.', color: 'red' },
+        { text: 'La comunicación influye en la percepción del servicio.', color: 'green' },
+        { text: 'El asesoramiento no forma parte del rol del auxiliar.', color: 'red' }
+      ],
+      tutor: 'Revisá el impacto de cada conducta.',
+      explanation: 'El rol del auxiliar, la comunicación y la atención definen la experiencia y percepción del cliente.' // [file:30]
+    }
+  ],
+
+  // ===================== PRÁCTICA =====================
+
+  practica: [
+    {
+      type: 'checklist',
+      badge: 'Atención básica',
+      title: 'Acciones básicas del auxiliar',
+      instruction: 'Marcá las acciones que deben estar presentes en una atención profesional en farmacia.',
+      items: [
+        { text: 'Escucha activa del cliente', correct: true },
+        { text: 'Indiferencia ante la consulta', correct: false },
+        { text: 'Lenguaje claro', correct: true },
+        { text: 'Respeto por normas sanitarias', correct: true }
+      ],
+      tutor: 'Pensá en acciones que cuidan al paciente.',
+      explanation: 'La atención profesional se basa en escucha activa, lenguaje claro y respeto por las normas sanitarias.' // [file:30]
+    },
+    {
+      type: 'text',
+      badge: 'Comunicación práctica',
+      title: 'Comunicación efectiva en mostrador',
+      instruction: 'Explicá cómo aplicar una comunicación efectiva en una consulta cotidiana de mostrador.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          v.includes('comunicacion efectiva') &&
+          (v.includes('usar claridad') || v.includes('mensaje claro')) &&
+          v.includes('respeto') &&
+          (v.includes('adaptando el mensaje al cliente') || v.includes('segun el nivel de comprension') || v.includes('según el nivel de comprensión'))
+        );
+      },
+      tutor: 'Pensá en cómo explicás sin confundir.',
+      explanation: 'La comunicación efectiva se aplica usando claridad y respeto, adaptando el mensaje al cliente para facilitar la comprensión.' // [file:30]
+    },
+    {
+      type: 'blanks',
+      badge: 'Marketing ético',
+      title: 'Práctica responsable',
+      instruction:
+        'Completá la frase.<br><br>' +
+        'El marketing farmacéutico debe informar con __________ y priorizar el __________ del paciente.',
+      blanks: ['claridad', 'bienestar'],
+      tutor: 'Pensá en el fin sanitario del marketing.',
+      explanation: 'El marketing farmacéutico debe informar con claridad y priorizar el bienestar del paciente, manteniendo un enfoque ético.' // [file:30]
+    },
+    {
+      type: 'traffic',
+      badge: 'Conductas del auxiliar',
+      title: 'Evaluación práctica de conductas',
+      instruction: 'Indicá si las afirmaciones son correctas o incorrectas.',
+      items: [
+        { text: 'Derivar al farmacéutico cuando la consulta lo requiere.', color: 'green' },
+        { text: 'Recomendar productos sin evaluar la necesidad.', color: 'red' },
+        { text: 'Brindar información comprensible.', color: 'green' },
+        { text: 'Priorizar la venta sobre la salud.', color: 'red' }
+      ],
+      tutor: 'Evaluá siempre el impacto sanitario de tus acciones.',
+      explanation: 'Las conductas correctas priorizan la salud, la información clara y el respeto del rol profesional.' // [file:30]
+    },
+    {
+      type: 'text',
+      badge: 'Experiencia diaria',
+      title: 'Mejorar la experiencia del cliente',
+      instruction: 'Explicá cómo el auxiliar puede mejorar la experiencia del cliente en una atención cotidiana.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          v.includes('buen trato') &&
+          v.includes('coherencia') &&
+          (v.includes('genera confianza') || v.includes('refuerza la confianza')) &&
+          (v.includes('cada interaccion') || v.includes('cada interacción'))
+        );
+      },
+      tutor: 'Pensá en pequeños gestos diarios.',
+      explanation: 'El auxiliar mejora la experiencia con buen trato y coherencia, generando confianza en cada interacción.' // [file:30]
+    },
+    {
+      type: 'checklist',
+      badge: 'Marketing responsable',
+      title: 'Prácticas de marketing responsable',
+      instruction: 'Marcá prácticas acordes al marketing farmacéutico responsable.',
+      items: [
+        { text: 'Informar sin exagerar beneficios', correct: true },
+        { text: 'Respetar límites legales', correct: true },
+        { text: 'Promover automedicación', correct: false },
+        { text: 'Acompañar al cliente', correct: true }
+      ],
+      tutor: 'Identificá prácticas alineadas con la ética.',
+      explanation: 'El marketing responsable informa sin exagerar, respeta la ley y acompaña al cliente en su cuidado.' // [file:30]
+    },
+    {
+      type: 'text',
+      badge: 'Rol consciente',
+      title: 'Rol del auxiliar más allá de la venta',
+      instruction: 'Explicá cómo el auxiliar aplica su rol profesional más allá de la venta.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          v.includes('rol del auxiliar') &&
+          (v.includes('mas alla de la venta') || v.includes('más allá de la venta')) &&
+          (v.includes('profesionalismo') || v.includes('responsabilidad')) &&
+          (v.includes('priorizar el cuidado del paciente') || v.includes('prioriza la salud'))
+        );
+      },
+      tutor: 'Pensá en el impacto de tu accionar.',
+      explanation: 'El auxiliar aplica su rol con profesionalismo y responsabilidad, priorizando el cuidado del paciente más allá de la venta.' // [file:30]
+    },
+    {
+      type: 'traffic',
+      badge: 'Ética cotidiana',
+      title: 'Ética profesional en acciones diarias',
+      instruction: 'Indicá si las afirmaciones son correctas o incorrectas.',
+      items: [
+        { text: 'La ética guía las decisiones del auxiliar.', color: 'green' },
+        { text: 'Todo producto puede recomendarse libremente.', color: 'red' },
+        { text: 'La comunicación influye en la confianza del cliente.', color: 'green' },
+        { text: 'El auxiliar no impacta en la imagen de la farmacia.', color: 'red' }
+      ],
+      tutor: 'Pensá en cómo cada acción refleja tu rol profesional.',
+      explanation: 'La ética, la comunicación y la responsabilidad del auxiliar impactan en la imagen de la farmacia.' // [file:30]
+    },
+    {
+      type: 'text',
+      badge: 'Fidelización práctica',
+      title: 'Acciones simples para fidelizar',
+      instruction: 'Explicá qué acciones simples favorecen la fidelización del cliente.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          v.includes('constancia en la atencion') &&
+          (v.includes('acciones coherentes') || v.includes('coherencia en el trato')) &&
+          (v.includes('refuerzan el vinculo') || v.includes('refuerzan el vínculo'))
+        );
+      },
+      tutor: 'Pensá en hábitos repetidos.',
+      explanation: 'La fidelización se logra con constancia en la atención y acciones coherentes que refuercen el vínculo con el cliente.' // [file:30]
+    },
+    {
+      type: 'checklist',
+      badge: 'Síntesis práctica',
+      title: 'Marketing farmacéutico aplicado',
+      instruction: 'Marcá conceptos que integran una práctica correcta de marketing farmacéutico.',
+      items: [
+        { text: 'Ética profesional', correct: true },
+        { text: 'Comunicación clara', correct: true },
+        { text: 'Venta sin límites', correct: false },
+        { text: 'Rol activo del auxiliar', correct: true }
+      ],
+      tutor: 'Integrá lo trabajado en el módulo.',
+      explanation: 'El marketing farmacéutico aplicado integra ética profesional, comunicación clara y un rol activo del auxiliar.' // [file:30]
+    }
+  ]
+
+};
+
+        let currentModule = '';
+        let currentIndex = 0;
+        let attemptCount = 0;
+        let lastAudioModule = null;
+
+        // ===== MAPEO DE MÓDULOS A AUDIOS =====
+        const moduloAudioMap = {
+            'sintesis': 'mensaje1',
+            'analisis': 'mensaje2',
+            'escenarios': 'mensaje3',
+            'practica': 'mensaje4'
+        };
+
+        function startModule(id) {
+            playSound('click');
+            currentModule = id;
+            currentIndex = 0;
+            attemptCount = 0;
+            lastAudioModule = id;
+
+            // Reproducir el audio del módulo correspondiente
+            const audioKey = moduloAudioMap[id];
+            if (audioKey) {
+                playAudio(audioKey);
+            }
+
+            document.getElementById('selectionScreen').style.display = 'none';
+            document.getElementById('activityScreen').classList.add('active');
+
+            setTimeout(loadActivity, 300);
+        }
+
+        function loadActivity() {
+            attemptCount = 0;
+
+            if (currentIndex >= modules[currentModule].length) {
+                // Reproducir "lolograste.mp3" al terminar TODAS las preguntas
+                playAudio('lolograste');
+                playSound('success');
+                alert('¡Excelente! Completaste este bloque.');
+                setTimeout(() => {
+                    location.reload();
+                }, 2000);
+                return;
+            }
+
+            const data = modules[currentModule][currentIndex];
+            const container = document.getElementById('activityContainer');
+
+            const msg = `Pregunta ${currentIndex + 1} de ${modules[currentModule].length}: ${data.tutor}`;
+            document.getElementById('tutorMessage').innerText = msg;
+
+            let html = `<span class="act-badge">${data.badge}</span>
+                        <h2 class="act-title">${data.title}</h2>
+                        <p class="act-instruction">${data.instruction}</p>`;
+
+            if (data.type === 'text') {
+                html += `<textarea id="txtInput" class="student-input" placeholder="Escribe tu respuesta con tus palabras..."></textarea>`;
+            } else if (data.type === 'blanks') {
+                html += `<div style="font-size:1.2rem; line-height:2.5;">`;
+                data.blanks.forEach((b, i) => {
+                    html += `${i + 1}. <input type="text" class="fill-input" data-ans="${b}"> <br>`;
+                });
+                html += `</div>`;
+            } else if (data.type === 'traffic') {
+                data.items.forEach((item, i) => {
+                    html += `<div class="traffic-row" id="row-${i}">
+                                <span>${item.text}</span>
+                                <div style="display:flex; gap:10px;">
+                                    <div class="traffic-btn bg-green" onclick="selTraffic(${i}, 'green')"></div>
+                                    <div class="traffic-btn bg-yellow" onclick="selTraffic(${i}, 'yellow')"></div>
+                                    <div class="traffic-btn bg-red" onclick="selTraffic(${i}, 'red')"></div>
+                                </div>
+                            </div>`;
+                });
+            } else if (data.type === 'checklist') {
+                data.items.forEach((item) => {
+                    html += `<div class="checklist-item" onclick="toggleCheck(this)" data-correct="${item.correct}">
+                                <div class="check-box"></div>
+                                <span>${item.text}</span>
+                            </div>`;
+                });
+            }
+
+            html += `<div id="feedback" class="feedback-area"></div>
+                     <button id="btnCheck" class="btn-action" onclick="validate()">Verificar respuesta</button>
+                     <button class="btn-action btn-back" onclick="location.reload()">Salir al menú</button>`;
+
+            container.innerHTML = html;
+            wireUiSounds();
+        }
+
+        let trafficAns = {};
+
+        function selTraffic(idx, color) {
+            trafficAns[idx] = color;
+            const row = document.getElementById(`row-${idx}`);
+            row.querySelectorAll('.traffic-btn').forEach(b => b.classList.remove('active'));
+            row.querySelector(`.bg-${color}`).classList.add('active');
+            playSound('click');
+        }
+
+        function toggleCheck(el) {
+            el.classList.toggle('selected');
+            el.querySelector('.check-box').innerText = el.classList.contains('selected') ? '✓' : '';
+
+            if (el.classList.contains('selected')) {
+                el.style.borderColor = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.background = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.borderColor = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.color = 'white';
+            } else {
+                el.style.borderColor = 'transparent';
+                el.querySelector('.check-box').style.background = 'transparent';
+                el.querySelector('.check-box').style.borderColor = '#ccc';
+            }
+
+            playSound('click');
+        }
+
+        function validate() {
+            const data = modules[currentModule][currentIndex];
+            const feedback = document.getElementById('feedback');
+            let isCorrect = false;
+
+            if (data.type === 'text') {
+                const val = document.getElementById('txtInput').value;
+                isCorrect = data.validation(val);
+            } else if (data.type === 'blanks') {
+                const inputs = document.querySelectorAll('.fill-input');
+                let hits = 0;
+                inputs.forEach(inp => {
+                    const v = normalizar(inp.value);
+                    const ans = normalizar(inp.dataset.ans);
+                    if (v.length > 1 && ans.startsWith(v.slice(0, Math.max(2, Math.min(v.length, ans.length))))) hits++;
+                });
+                isCorrect = (hits === data.blanks.length);
+            } else if (data.type === 'traffic') {
+                let hits = 0;
+                data.items.forEach((item, i) => { if (trafficAns[i] === item.color) hits++; });
+                isCorrect = (hits === data.items.length);
+            } else if (data.type === 'checklist') {
+                let correct = true;
+                document.querySelectorAll('.checklist-item').forEach(item => {
+                    const sel = item.classList.contains('selected');
+                    const should = item.dataset.correct === 'true';
+                    if (sel !== should) correct = false;
+                });
+                isCorrect = correct;
+            }
+
+            feedback.style.display = 'block';
+
+            if (isCorrect) {
+                playAudio('correcto');
+                playSound('success');
+                feedback.className = 'feedback-area feedback-success';
+                feedback.innerHTML = `<strong>¡Muy bien!</strong><br>${data.explanation}`;
+                document.getElementById('btnCheck').innerText = 'Siguiente pregunta →';
+                document.getElementById('btnCheck').onclick = () => { currentIndex++; loadActivity(); };
+            } else {
+                attemptCount++;
+
+                if (attemptCount < 2) {
+                    playAudio('error1');
+                    feedback.className = 'feedback-area feedback-retry';
+                    feedback.innerHTML = `<strong>Buen intento.</strong> Revisá tu respuesta. Pista: ${data.tutor}`;
+                } else {
+                    playAudio('error2');
+                    feedback.className = 'feedback-area feedback-fail';
+                    feedback.innerHTML = `<strong>No pasa nada, aprendamos juntos:</strong><br>${data.explanation}`;
+                    document.getElementById('btnCheck').innerText = 'Entendido, continuar →';
+                    document.getElementById('btnCheck').onclick = () => { currentIndex++; loadActivity(); };
+                }
+            }
+        }
+
+        function replayTutorMessage() {
+            // Replay del último audio de módulo reproducido
+            if (lastAudioModule) {
+                const audioKey = moduloAudioMap[lastAudioModule];
+                if (audioKey) {
+                    playAudio(audioKey);
+                }
+            }
+        }
+    </script>
+</body>
+</html>
